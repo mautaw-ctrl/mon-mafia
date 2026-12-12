@@ -1,14 +1,13 @@
 import * as THREE from 'three';
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
-import typeface from 'three/examples/fonts/optimer_bold.typeface.json';
+import typeface from 'three/examples/fonts/gentilis_bold.typeface.json';
 import './style.css';
 
 const app = document.querySelector('#app');
 
 app.innerHTML = `
   <div class="scene-wrap" aria-hidden="true">
-    <canvas id="world"></canvas>
     <div class="vignette"></div>
     <div class="horizon-glow"></div>
     <div class="mountains mountains-back"></div>
