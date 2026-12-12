@@ -1,8 +1,6 @@
-import * as THREE from 'three';
-import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
-import typeface from 'three/examples/fonts/gentilis_bold.typeface.json';
 import './style.css';
+
+let THREE, FontLoader, TextGeometry, typeface;
 
 const app = document.querySelector('#app');
 
@@ -100,7 +98,18 @@ let renderer, scene, camera, titleGroup, animationFrame;
 let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
 let introStart = 0;
 
-function makeTitle() {
+async function makeTitle() {
+  const [threeModule, loaderModule, geometryModule, fontModule] = await Promise.all([
+    import('three'),
+    import('three/examples/jsm/loaders/FontLoader.js'),
+    import('three/examples/jsm/geometries/TextGeometry.js'),
+    import('./fonts/mon-mafia.typeface.json')
+  ]);
+  THREE = threeModule;
+  FontLoader = loaderModule.FontLoader;
+  TextGeometry = geometryModule.TextGeometry;
+  typeface = fontModule.default;
+
   const width = titleCanvas.clientWidth;
   const height = titleCanvas.clientHeight;
   if (!width || !height) return;
@@ -260,11 +269,11 @@ function pointerMove(event) {
 }
 window.addEventListener('pointermove', pointerMove, { passive: true });
 window.addEventListener('resize', resize);
-try { makeTitle(); } catch (error) {
+makeTitle().catch(error => {
   console.error('3D title failed to initialize:', error);
   fallback.style.opacity = '1';
   titleCanvas.style.display = 'none';
-}
+});
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
