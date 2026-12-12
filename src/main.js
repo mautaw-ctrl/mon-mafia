@@ -148,12 +148,10 @@ function makeTitle() {
 
   const box = new THREE.Box3().setFromObject(title);
   const titleWidth = box.max.x - box.min.x;
-  const desiredWidth = Math.min(width * 0.0092, 12.8);
-  const scale = desiredWidth / titleWidth;
-  const aspect = width / height;
-  scene.userData.finalDistance = desiredWidth / (0.72 * 2 * Math.tan(THREE.MathUtils.degToRad(16)) * aspect);
-  titleGroup.scale.setScalar(scale);
+  titleGroup.userData.titleWidth = titleWidth;
+  titleGroup.userData.baseScale = 1;
   scene.add(titleGroup);
+  fitTitle();
 
   const ornamentMaterial = new THREE.MeshStandardMaterial({
     color: 0x9b6330, metalness: 0.8, roughness: 0.32,
@@ -237,6 +235,16 @@ function animate(now = performance.now()) {
   renderer.render(scene, camera);
 }
 
+function fitTitle() {
+  if (!renderer || !camera || !titleGroup) return;
+  const width = titleCanvas.clientWidth;
+  const height = titleCanvas.clientHeight;
+  if (!width || !height) return;
+  const desiredWidth = Math.min(width * 0.0092, 12.8);
+  titleGroup.scale.setScalar(desiredWidth / titleGroup.userData.titleWidth);
+  const aspect = width / height;
+  scene.userData.finalDistance = desiredWidth / (0.72 * 2 * Math.tan(THREE.MathUtils.degToRad(16)) * aspect);
+}
 function resize() {
   if (!renderer || !camera) return;
   const width = titleCanvas.clientWidth;
@@ -244,6 +252,7 @@ function resize() {
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
+  fitTitle();
 }
 function pointerMove(event) {
   pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
