@@ -151,6 +151,8 @@ function makeTitle() {
   const titleWidth = box.max.x - box.min.x;
   const desiredWidth = Math.min(width * 0.0092, 12.8);
   const scale = desiredWidth / titleWidth;
+  const aspect = width / height;
+  scene.userData.finalDistance = desiredWidth / (0.72 * 2 * Math.tan(THREE.MathUtils.degToRad(16)) * aspect);
   titleGroup.scale.setScalar(scale);
   scene.add(titleGroup);
 
@@ -207,7 +209,8 @@ function animate(now = performance.now()) {
   if (!renderer || !scene || !camera) return;
   const elapsed = (now - introStart) / 1000;
   const intro = prefersReducedMotion ? 1 : THREE.MathUtils.smoothstep(elapsed, 0.15, 3.2);
-  const easedDistance = THREE.MathUtils.lerp(43, 17.4, intro);
+  const finalDistance = scene.userData.finalDistance || 7.5;
+  const easedDistance = THREE.MathUtils.lerp(Math.max(24, finalDistance * 4.2), finalDistance, intro);
   camera.position.z = easedDistance;
   camera.position.y = 0.1 + (1 - intro) * 0.6;
   camera.lookAt(0, 0, 0);
