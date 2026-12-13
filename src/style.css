@@ -15,7 +15,8 @@ body { min-height: 100svh; overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
 .backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #102b42; }
-.backdrop-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+/* Keep the complete 16:9 source visible on ultrawide screens. Cover was cropping the statue. */
+.backdrop-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center center; }
 .backdrop-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3, 10, 18, .64) 0%, rgba(3, 10, 18, .04) 28%, rgba(3, 10, 18, .08) 68%, rgba(3, 10, 18, .45) 100%); }
 .video-unavailable { background: linear-gradient(180deg, #173b58, #07101a); }
 #app { position: relative; z-index: 1; min-height: 100svh; }
