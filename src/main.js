@@ -5,7 +5,7 @@ const app = document.querySelector('#app');
 app.innerHTML = `
   <div class="backdrop" aria-hidden="true">
     <video class="backdrop-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture>
-      <source src="/background.mp4" type="video/mp4" />
+      <source src="/mon-mafia-background.mp4" type="video/mp4" />
     </video>
     <div class="backdrop-shade"></div>
   </div>
