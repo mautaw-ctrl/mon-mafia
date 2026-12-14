@@ -2,7 +2,7 @@ import './style.css';
 
 const app = document.querySelector('#app');
 const raidUrl = 'https://forever.oxm.gg/g/wow-forever-4780/split-roster/cmxn66f7i00pt01pxvwomih7q';
-const path = decodeURIComponent(window.location.pathname).replace(/\\/$/, '') || '/';
+const path = decodeURIComponent(window.location.pathname).replace(/\/$/, '') || '/';
 
 const pages = {
   '/spil': {
