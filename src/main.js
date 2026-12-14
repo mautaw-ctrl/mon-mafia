@@ -31,6 +31,7 @@ const pages = {
   }
 };
 const page = pages[path];
+if (page) window.location.replace(page.url);
 const isRaidPage = path === '/raid';
 document.title = isRaidPage ? 'Raid Roster | MØN MAFIA' : page ? page.title + ' | MØN MAFIA' : 'MØN MAFIA';
 
@@ -46,13 +47,13 @@ app.innerHTML = `
     <a class="brand" href="/" aria-label="Møn Mafia home">MØN <strong>MAFIA</strong></a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a class="nav-link ${!page && !isRaidPage ? 'current' : ''}" href="/">Home</a>
-      <a class="nav-link ${path === '/spil' ? 'current' : ''}" href="/spil">Spil</a>
-      <a class="nav-link ${path === '/kort' ? 'current' : ''}" href="/kort">Kort</a>
+      <a class="nav-link ${path === '/spil' ? 'current' : ''}" href="https://lostgamer.io/guessr/multiplayer/hNipPV7VxVGUhPzEagzI4">Spil</a>
+      <a class="nav-link ${path === '/kort' ? 'current' : ''}" href="https://lostgamer.io/maps/world-of-warcraft-forever">Kort</a>
       <div class="nav-dropdown">
         <button class="nav-trigger" type="button" aria-expanded="false">Guild <span class="chevron">⌄</span></button>
         <div class="dropdown-panel">
-          <a href="/guild">Guild page</a>
-          <a href="/ansøgning">Ansøgning</a>
+          <a href="https://forever.oxm.gg/g/wow-forever-4780">Guild page</a>
+          <a href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a>
         </div>
       </div>
       <div class="nav-dropdown">
@@ -67,22 +68,7 @@ app.innerHTML = `
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  ${page ? `
-    <main class="game-page">
-      <section class="game-heading">
-        <div>
-          <span class="eyebrow">${page.subtitle}</span>
-          <h1>${page.title}</h1>
-          <p>${page.description}</p>
-        </div>
-        <a class="raid-external" href="${page.url}" target="_blank" rel="noopener noreferrer">Open separately <span aria-hidden="true">↗</span></a>
-      </section>
-      <section class="game-frame-wrap" aria-label="${page.title}">
-        <iframe class="game-frame" src="${page.url}" title="${page.title}" loading="eager" allow="fullscreen; gamepad; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </section>
-      <p class="raid-footnote">External content is hosted by the linked service. If it does not load here, open it separately.</p>
-    </main>
-  ` : isRaidPage ? `
+  ${isRaidPage ? `
     <main class="raid-page">
       <section class="raid-heading">
         <div>
