@@ -2,7 +2,8 @@ import './style.css';
 
 const app = document.querySelector('#app');
 const raidUrl = 'https://forever.oxm.gg/g/wow-forever-4780/split-roster/cmxn66f7i00pt01pxvwomih7q';
-const isRaidPage = window.location.pathname.replace(/\\/$/, '') === '/raid';
+const isRaidPage = window.location.pathname === '/raid' || window.location.pathname === '/raid/';
+document.title = isRaidPage ? 'Raid Roster | MØN MAFIA' : 'MØN MAFIA';
 
 app.innerHTML = `
   <div class="backdrop" aria-hidden="true">
