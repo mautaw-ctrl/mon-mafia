@@ -160,9 +160,9 @@ loader.load('/fire-branded_ogre.glb', (gltf) => {
   const center = bounds.getCenter(new THREE.Vector3());
   const size = bounds.getSize(new THREE.Vector3());
   ogre.position.sub(center);
-  ogre.scale.setScalar(4.35 / Math.max(size.y, 0.01));
+  ogre.scale.setScalar(3.7 / Math.max(size.y, 0.01));
   ogreRoot.add(ogre);
-  ogreRoot.position.set(window.innerWidth < 700 ? 0.05 : window.innerWidth > 1600 ? 1.55 : 1.05, 1.35, 0);
+  ogreRoot.position.set(0, 1.15, 0);
   backdrop.classList.add('ogre-loaded');
 }, undefined, (error) => {
   console.error('Møn Mafia ogre background failed to load:', error);
@@ -176,7 +176,7 @@ function resizeOgreScene() {
   ogreCamera.updateProjectionMatrix();
   ogreRenderer.setSize(width, height);
   ogreRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  ogreRoot.position.x = width < 700 ? 0.05 : width > 1600 ? 1.55 : 1.05;
+  ogreRoot.position.x = 0;
 }
 window.addEventListener('resize', resizeOgreScene);
 
@@ -185,7 +185,7 @@ function animateOgre() {
   requestAnimationFrame(animateOgre);
   const t = ogreClock.getElapsedTime();
   ogreRoot.rotation.y = Math.sin(t * 0.18) * 0.12 - 0.12;
-  ogreRoot.position.y = 1.35 + Math.sin(t * 0.65) * 0.045;
+  ogreRoot.position.y = 1.15 + Math.sin(t * 0.65) * 0.035;
   ogreRenderer.render(ogreScene, ogreCamera);
 }
 animateOgre();
