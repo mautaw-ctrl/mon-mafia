@@ -84,7 +84,19 @@ app.innerHTML = `
     <a href="https://forever.oxm.gg/g/wow-forever-4780">Guild</a>
     <a href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a>
   </nav>
-  <a class="asset-credit" href="https://sketchfab.com/3d-models/fire-branded-ogre-39cbab6fbaf14ccc87444e06695a1a35" target="_blank" rel="noopener noreferrer">Ogre model by ribtibs · CC BY 4.0</a>
+  <section class="orc-player" aria-label="Møn Mafia music player">
+    <div class="orc-player-mark" aria-hidden="true">♫</div>
+    <div class="orc-player-info">
+      <span class="orc-player-kicker">MØN MAFIA · SOUNDTRACK</span>
+      <strong class="orc-player-title" id="xm-title">ORiON · MassDownloader</strong>
+      <span class="orc-player-status" id="xm-status">Preparing module…</span>
+    </div>
+    <button class="orc-player-toggle" id="xm-toggle" type="button" disabled aria-label="Play soundtrack">▶</button>
+    <label class="orc-player-volume" for="xm-volume" aria-label="Music volume">
+      <span>VOL</span><input id="xm-volume" type="range" min="0" max="128" value="82">
+    </label>
+  </section>
+    <a class="asset-credit" href="https://sketchfab.com/3d-models/fire-branded-ogre-39cbab6fbaf14ccc87444e06695a1a35" target="_blank" rel="noopener noreferrer">Ogre model by ribtibs · CC BY 4.0</a>
 `;
 
 const menuToggle = document.querySelector('.menu-toggle');
@@ -189,3 +201,69 @@ function animateOgre() {
   ogreRenderer.render(ogreScene, ogreCamera);
 }
 animateOgre();
+
+const xmToggle = document.querySelector('#xm-toggle');
+const xmStatus = document.querySelector('#xm-status');
+const xmVolume = document.querySelector('#xm-volume');
+const xmModuleUrl = '/ORiON%20-%20MassDownloader%202.4.295%20SR1%20kg.xm';
+let xmReady = false;
+
+function loadClassicScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Could not load ' + src));
+    document.head.appendChild(script);
+  });
+}
+
+async function prepareXmPlayer() {
+  try {
+    await loadClassicScript('/jsxm/xm.js');
+    await loadClassicScript('/jsxm/xmeffects.js');
+    window.XMView.scope_width = 0;
+    const response = await fetch(xmModuleUrl);
+    if (!response.ok) throw new Error('The soundtrack file returned HTTP ' + response.status);
+    const moduleBuffer = await response.arrayBuffer();
+    if (!window.XMPlayer.load(moduleBuffer)) throw new Error('The XM module could not be decoded');
+    window.XMPlayer.xm.global_volume = Number(xmVolume.value);
+    xmReady = true;
+    xmStatus.textContent = 'Loaded · ' + window.XMPlayer.xm.nchan + ' tracker channels';
+    xmToggle.disabled = false;
+  } catch (error) {
+    console.error('Møn Mafia soundtrack failed to load:', error);
+    xmStatus.textContent = 'Soundtrack unavailable';
+    xmToggle.title = 'Could not load soundtrack';
+  }
+}
+
+xmToggle.addEventListener('click', async () => {
+  if (!xmReady) return;
+  const player = window.XMPlayer;
+  try {
+    if (player.playing) {
+      player.pause();
+      xmToggle.textContent = '▶';
+      xmToggle.setAttribute('aria-label', 'Play soundtrack');
+      xmStatus.textContent = 'Paused · ORiON MassDownloader';
+    } else {
+      if (!player.audioctx) player.init();
+      await player.audioctx.resume();
+      player.xm.global_volume = Number(xmVolume.value);
+      player.play();
+      xmToggle.textContent = 'Ⅱ';
+      xmToggle.setAttribute('aria-label', 'Pause soundtrack');
+      xmStatus.textContent = 'Playing · ORiON MassDownloader';
+    }
+  } catch (error) {
+    console.error('Møn Mafia soundtrack playback failed:', error);
+    xmStatus.textContent = 'Playback failed · check browser audio settings';
+  }
+});
+
+xmVolume.addEventListener('input', () => {
+  if (xmReady) window.XMPlayer.xm.global_volume = Number(xmVolume.value);
+});
+
+prepareXmPlayer();
