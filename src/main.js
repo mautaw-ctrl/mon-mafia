@@ -1,4 +1,6 @@
 import './style.css';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const app = document.querySelector('#app');
 const raidUrl = 'https://forever.oxm.gg/g/wow-forever-4780/split-roster/cmxn66f7i00pt01pxvwomih7q';
@@ -37,9 +39,8 @@ document.title = isRaidPage ? 'Raid Roster | MØN MAFIA' : page ? page.title + '
 
 app.innerHTML = `
   <div class="backdrop" aria-hidden="true">
-    <video class="backdrop-video" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture>
-      <source src="/mon-mafia-background.mp4" type="video/mp4" />
-    </video>
+    <div class="orc-atmosphere"></div>
+    <canvas class="ogre-canvas"></canvas>
     <div class="backdrop-shade"></div>
   </div>
 
@@ -105,31 +106,65 @@ mobileMenu.querySelectorAll('a').forEach((link) => {
   });
 });
 
-const video = document.querySelector('.backdrop-video');
+const ogreCanvas = document.querySelector('.ogre-canvas');
 const backdrop = document.querySelector('.backdrop');
-video.muted = true;
-video.defaultMuted = true;
-video.loop = true;
-video.autoplay = true;
-video.playsInline = true;
 
-async function startBackgroundVideo() {
-  if (!video || document.visibilityState === 'hidden') return;
-  try {
-    if (video.readyState === 0) video.load();
-    await video.play();
-    backdrop.classList.remove('video-unavailable');
-  } catch (error) {
-    backdrop.classList.add('video-unavailable');
-    console.warn('Møn Mafia background video could not autoplay:', error);
-  }
-}
+const ogreScene = new THREE.Scene();
+const ogreCamera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+ogreCamera.position.set(0, 1.35, 8.2);
+ogreCamera.lookAt(0, 1.35, 0);
 
-video.addEventListener('canplay', startBackgroundVideo, { once: true });
-video.addEventListener('error', () => {
-  backdrop.classList.add('video-unavailable');
-  console.error('Møn Mafia background video failed to load:', video.error);
+const ogreRenderer = new THREE.WebGLRenderer({
+  canvas: ogreCanvas,
+  alpha: true,
+  antialias: true,
+  powerPreference: 'low-power'
 });
-document.addEventListener('visibilitychange', startBackgroundVideo);
-window.addEventListener('pageshow', startBackgroundVideo);
-startBackgroundVideo();
+ogreRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+ogreRenderer.setSize(window.innerWidth, window.innerHeight);
+ogreRenderer.outputColorSpace = THREE.SRGBColorSpace;
+
+ogreScene.add(new THREE.AmbientLight(0xffffff, 1.8));
+const greenRim = new THREE.DirectionalLight(0x9bd65b, 2.2);
+greenRim.position.set(-3, 5, 5);
+ogreScene.add(greenRim);
+
+const ogreRoot = new THREE.Group();
+ogreScene.add(ogreRoot);
+
+const loader = new GLTFLoader();
+loader.load('/fire-branded-ogre.glb', (gltf) => {
+  const ogre = gltf.scene;
+  const bounds = new THREE.Box3().setFromObject(ogre);
+  const center = bounds.getCenter(new THREE.Vector3());
+  const size = bounds.getSize(new THREE.Vector3());
+  ogre.position.sub(center);
+  ogre.scale.setScalar(4.35 / Math.max(size.y, 0.01));
+  ogreRoot.add(ogre);
+  ogreRoot.position.set(window.innerWidth < 700 ? 0.05 : window.innerWidth > 1600 ? 1.55 : 1.05, 1.35, 0);
+  backdrop.classList.add('ogre-loaded');
+}, undefined, (error) => {
+  console.error('Møn Mafia ogre background failed to load:', error);
+  backdrop.classList.add('ogre-unavailable');
+});
+
+function resizeOgreScene() {
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  ogreCamera.aspect = width / height;
+  ogreCamera.updateProjectionMatrix();
+  ogreRenderer.setSize(width, height);
+  ogreRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  ogreRoot.position.x = width < 700 ? 0.05 : width > 1600 ? 1.55 : 1.05;
+}
+window.addEventListener('resize', resizeOgreScene);
+
+const ogreClock = new THREE.Clock();
+function animateOgre() {
+  requestAnimationFrame(animateOgre);
+  const t = ogreClock.getElapsedTime();
+  ogreRoot.rotation.y = Math.sin(t * 0.18) * 0.12 - 0.12;
+  ogreRoot.position.y = 1.35 + Math.sin(t * 0.65) * 0.045;
+  ogreRenderer.render(ogreScene, ogreCamera);
+}
+animateOgre();
