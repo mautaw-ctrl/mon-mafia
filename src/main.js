@@ -49,21 +49,8 @@ app.innerHTML = `
       <a class="nav-link ${!page && !isRaidPage ? 'current' : ''}" href="/">Home</a>
       <a class="nav-link ${path === '/spil' ? 'current' : ''}" href="https://lostgamer.io/guessr/multiplayer/hNipPV7VxVGUhPzEagzI4">Spil</a>
       <a class="nav-link ${path === '/kort' ? 'current' : ''}" href="https://lostgamer.io/maps/world-of-warcraft-forever">Kort</a>
-      <div class="nav-dropdown">
-        <button class="nav-trigger" type="button" aria-expanded="false">Guild <span class="chevron">⌄</span></button>
-        <div class="dropdown-panel">
-          <a href="https://forever.oxm.gg/g/wow-forever-4780">Guild page</a>
-          <a href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a>
-        </div>
-      </div>
-      <div class="nav-dropdown">
-        <button class="nav-trigger" type="button" aria-expanded="false">Raids <span class="chevron">⌄</span></button>
-        <div class="dropdown-panel">
-          <a href="/raid">Raid roster</a>
-          <a href="/raids/softreserve">Soft Reserve</a>
-          <a href="/raids/tactics">Boss tactics</a>
-        </div>
-      </div>
+      <a class="nav-link" href="https://forever.oxm.gg/g/wow-forever-4780">Guild</a>
+      <a class="nav-link" href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a>
     </nav>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </header>
@@ -93,8 +80,8 @@ app.innerHTML = `
     <a href="/">Home</a>
     <a href="https://lostgamer.io/guessr/multiplayer/hNipPV7VxVGUhPzEagzI4">Spil</a>
     <a href="https://lostgamer.io/maps/world-of-warcraft-forever">Kort</a>
-    <details><summary>Guild</summary><a href="https://forever.oxm.gg/g/wow-forever-4780">Guild page</a><a href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a></details>
-    <details><summary>Raids</summary><a href="/raid">Raid roster</a><a href="/raids/softreserve">Soft Reserve</a><a href="/raids/tactics">Boss tactics</a></details>
+    <a href="https://forever.oxm.gg/g/wow-forever-4780">Guild</a>
+    <a href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a>
   </nav>
 `;
 
@@ -116,28 +103,6 @@ mobileMenu.querySelectorAll('a').forEach((link) => {
     mobileMenu.classList.remove('open');
     mobileMenu.setAttribute('aria-hidden', 'true');
   });
-});
-
-document.querySelectorAll('.nav-trigger').forEach((trigger) => {
-  trigger.addEventListener('click', () => {
-    const parent = trigger.closest('.nav-dropdown');
-    const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
-    document.querySelectorAll('.nav-trigger').forEach((other) => {
-      other.setAttribute('aria-expanded', 'false');
-      other.closest('.nav-dropdown').classList.remove('open');
-    });
-    trigger.setAttribute('aria-expanded', String(willOpen));
-    parent.classList.toggle('open', willOpen);
-  });
-});
-
-document.addEventListener('click', (event) => {
-  if (!event.target.closest('.nav-dropdown')) {
-    document.querySelectorAll('.nav-dropdown').forEach((item) => {
-      item.classList.remove('open');
-      item.querySelector('.nav-trigger').setAttribute('aria-expanded', 'false');
-    });
-  }
 });
 
 const video = document.querySelector('.backdrop-video');
