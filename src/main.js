@@ -1,6 +1,8 @@
 import './style.css';
 
 const app = document.querySelector('#app');
+const raidUrl = 'https://forever.oxm.gg/g/wow-forever-4780/split-roster/cmxn66f7i00pt01pxvwomih7q';
+const isRaidPage = window.location.pathname.replace(/\\/$/, '') === '/raid';
 
 app.innerHTML = `
   <div class="backdrop" aria-hidden="true">
@@ -13,7 +15,7 @@ app.innerHTML = `
   <header class="topbar">
     <a class="brand" href="/" aria-label="Møn Mafia home">MØN <strong>MAFIA</strong></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="nav-link current" href="/">Home</a>
+      <a class="nav-link ${isRaidPage ? '' : 'current'}" href="/">Home</a>
       <div class="nav-dropdown">
         <button class="nav-trigger" type="button" aria-expanded="false">Guild <span class="chevron">⌄</span></button>
         <div class="dropdown-panel"><a href="/signup">Join the guild</a></div>
@@ -21,7 +23,7 @@ app.innerHTML = `
       <div class="nav-dropdown">
         <button class="nav-trigger" type="button" aria-expanded="false">Raids <span class="chevron">⌄</span></button>
         <div class="dropdown-panel">
-          <a href="/raids">Raid HQ</a>
+          <a href="/raid">Raid roster</a>
           <a href="/raids/softreserve">Soft Reserve</a>
           <a href="/raids/tactics">Boss tactics</a>
         </div>
@@ -30,14 +32,31 @@ app.innerHTML = `
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main class="hero" aria-label="Møn Mafia">
-    <h1>MØN <span>MAFIA</span></h1>
-  </main>
+  ${isRaidPage ? `
+    <main class="raid-page">
+      <section class="raid-heading">
+        <div>
+          <span class="eyebrow">MØN MAFIA · WORLD OF WARCRAFT</span>
+          <h1>RAID <span>ROSTER</span></h1>
+          <p>Current split roster · WoW Forever</p>
+        </div>
+        <a class="raid-external" href="${raidUrl}" target="_blank" rel="noopener noreferrer">Open full roster <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="raid-frame-wrap" aria-label="WoW Forever raid roster">
+        <iframe class="raid-frame" src="${raidUrl}" title="Møn Mafia WoW Forever split roster" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </section>
+      <p class="raid-footnote">Roster data is hosted by WoW Forever / OXM. If the roster does not load here, use “Open full roster”.</p>
+    </main>
+  ` : `
+    <main class="hero" aria-label="Møn Mafia">
+      <h1>MØN <span>MAFIA</span></h1>
+    </main>
+  `}
 
   <nav class="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
     <a href="/">Home</a>
     <details><summary>Guild</summary><a href="/signup">Join the guild</a></details>
-    <details><summary>Raids</summary><a href="/raids">Raid HQ</a><a href="/raids/softreserve">Soft Reserve</a><a href="/raids/tactics">Boss tactics</a></details>
+    <details><summary>Raids</summary><a href="/raid">Raid roster</a><a href="/raids/softreserve">Soft Reserve</a><a href="/raids/tactics">Boss tactics</a></details>
   </nav>
 `;
 
