@@ -245,3 +245,59 @@ body:has(.game-page) { overflow: hidden; }
 @media (max-width: 680px) {
   .asset-credit { right: 10px; bottom: 8px; font-size: 8px; }
 }
+
+
+/* Orcish tracker soundtrack player */
+.orc-player {
+  position: fixed;
+  z-index: 8;
+  left: clamp(14px, 2.2vw, 32px);
+  bottom: clamp(14px, 2.2vw, 28px);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: min(440px, calc(100vw - 28px));
+  min-height: 76px;
+  padding: 12px 15px;
+  border: 1px solid rgba(126, 184, 79, .46);
+  background: linear-gradient(135deg, rgba(5, 20, 9, .94), rgba(11, 37, 15, .88));
+  box-shadow: 0 12px 36px rgba(0,0,0,.42), inset 0 1px rgba(201,239,160,.06);
+  backdrop-filter: blur(14px);
+}
+.orc-player-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(126,184,79,.42);
+  color: #c9efa0;
+  background: rgba(91,145,48,.15);
+  font: 26px/1 Georgia, serif;
+}
+.orc-player-info { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; gap: 3px; }
+.orc-player-kicker { color: #91c36b; font-size: 8px; font-weight: 800; letter-spacing: .19em; }
+.orc-player-title { overflow: hidden; color: #e4efd9; font: 700 12px Cinzel, serif; letter-spacing: .06em; text-overflow: ellipsis; white-space: nowrap; }
+.orc-player-status { color: rgba(219,237,204,.62); font-size: 9px; letter-spacing: .04em; }
+.orc-player-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(201,239,160,.6);
+  color: #d7f0bc;
+  background: rgba(92,151,47,.22);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.orc-player-toggle:hover:not(:disabled) { transform: translateY(-1px); border-color: #c9efa0; background: rgba(92,151,47,.4); }
+.orc-player-toggle:disabled { opacity: .42; cursor: wait; }
+.orc-player-volume { display: flex; align-items: center; gap: 7px; color: #91c36b; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.orc-player-volume input { width: 64px; accent-color: #8fbd5b; cursor: pointer; }
+@media (max-width: 520px) {
+  .orc-player { left: 10px; bottom: 10px; width: calc(100vw - 20px); gap: 9px; padding: 10px; }
+  .orc-player-volume { gap: 4px; }
+  .orc-player-volume input { width: 48px; }
+}
