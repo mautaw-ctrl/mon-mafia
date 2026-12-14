@@ -84,6 +84,7 @@ app.innerHTML = `
     <a href="https://forever.oxm.gg/g/wow-forever-4780">Guild</a>
     <a href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a>
   </nav>
+  <a class="asset-credit" href="https://sketchfab.com/3d-models/fire-branded-ogre-39cbab6fbaf14ccc87444e06695a1a35" target="_blank" rel="noopener noreferrer">Ogre model by ribtibs · CC BY 4.0</a>
 `;
 
 const menuToggle = document.querySelector('.menu-toggle');
