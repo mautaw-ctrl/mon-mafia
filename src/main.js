@@ -11,7 +11,7 @@ const pages = {
     title: 'WOW GUESSER',
     subtitle: 'MØN MAFIA · WORLD OF WARCRAFT',
     description: 'Guess together. Hosted multiplayer game.',
-    url: 'https://lostgamer.io/world-of-warcraft-forever'
+    url: 'https://lostgamer.io/world-of-warcraft-forever/guessr'
   },
   '/kort': {
     title: 'WORLD MAP',
@@ -48,7 +48,7 @@ app.innerHTML = `
     <a class="brand" href="/" aria-label="Møn Mafia home">MØN <strong>MAFIA</strong></a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a class="nav-link ${!page && !isRaidPage ? 'current' : ''}" href="/">Home</a>
-      <a class="nav-link ${path === '/spil' ? 'current' : ''}" href="https://lostgamer.io/world-of-warcraft-forever">Spil</a>
+      <a class="nav-link ${path === '/spil' ? 'current' : ''}" href="https://lostgamer.io/world-of-warcraft-forever/guessr">Spil</a>
       <a class="nav-link ${path === '/kort' ? 'current' : ''}" href="https://lostgamer.io/maps/world-of-warcraft-forever">Kort</a>
       <a class="nav-link" href="https://forever.oxm.gg/g/wow-forever-4780">Guild</a>
       <a class="nav-link" href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a>
@@ -79,7 +79,7 @@ app.innerHTML = `
 
   <nav class="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
     <a href="/">Home</a>
-    <a href="https://lostgamer.io/world-of-warcraft-forever">Spil</a>
+    <a href="https://lostgamer.io/world-of-warcraft-forever/guessr">Spil</a>
     <a href="https://lostgamer.io/maps/world-of-warcraft-forever">Kort</a>
     <a href="https://forever.oxm.gg/g/wow-forever-4780">Guild</a>
     <a href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a>
