@@ -91,9 +91,9 @@ app.innerHTML = `
 
   <nav class="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
     <a href="/">Home</a>
-    <a href="/spil">Spil</a>
-    <a href="/kort">Kort</a>
-    <details><summary>Guild</summary><a href="/guild">Guild page</a><a href="/ansøgning">Ansøgning</a></details>
+    <a href="https://lostgamer.io/guessr/multiplayer/hNipPV7VxVGUhPzEagzI4">Spil</a>
+    <a href="https://lostgamer.io/maps/world-of-warcraft-forever">Kort</a>
+    <details><summary>Guild</summary><a href="https://forever.oxm.gg/g/wow-forever-4780">Guild page</a><a href="https://forever.oxm.gg/apply/wow-forever-4780">Ansøgning</a></details>
     <details><summary>Raids</summary><a href="/raid">Raid roster</a><a href="/raids/softreserve">Soft Reserve</a><a href="/raids/tactics">Boss tactics</a></details>
   </nav>
 `;
