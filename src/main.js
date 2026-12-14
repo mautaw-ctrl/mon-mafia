@@ -125,16 +125,36 @@ ogreRenderer.setSize(window.innerWidth, window.innerHeight);
 ogreRenderer.outputColorSpace = THREE.SRGBColorSpace;
 
 ogreScene.add(new THREE.AmbientLight(0xffffff, 1.8));
-const greenRim = new THREE.DirectionalLight(0x9bd65b, 2.2);
+const greenRim = new THREE.DirectionalLight(0x9bd65b, 2.8);
 greenRim.position.set(-3, 5, 5);
 ogreScene.add(greenRim);
+const greenFill = new THREE.PointLight(0x4f9b32, 2.1, 14);
+greenFill.position.set(3, 1.5, 4);
+ogreScene.add(greenFill);
+const forestFill = new THREE.PointLight(0x173e19, 3.2, 18);
+forestFill.position.set(-4, -1, -2);
+ogreScene.add(forestFill);
 
 const ogreRoot = new THREE.Group();
 ogreScene.add(ogreRoot);
 
 const loader = new GLTFLoader();
-loader.load('/fire-branded-ogre.glb', (gltf) => {
+loader.load('/fire-branded_ogre.glb', (gltf) => {
   const ogre = gltf.scene;
+  ogre.traverse((part) => {
+    if (!part.isMesh) return;
+    part.castShadow = true;
+    part.receiveShadow = true;
+    const materials = Array.isArray(part.material) ? part.material : [part.material];
+    materials.forEach((material) => {
+      if (material.color) material.color.multiply(new THREE.Color(0.76, 1, 0.72));
+      if (material.emissive) {
+        material.emissive.set(0x102d0b);
+        material.emissiveIntensity = 0.28;
+      }
+      material.needsUpdate = true;
+    });
+  });
   const bounds = new THREE.Box3().setFromObject(ogre);
   const center = bounds.getCenter(new THREE.Vector3());
   const size = bounds.getSize(new THREE.Vector3());
