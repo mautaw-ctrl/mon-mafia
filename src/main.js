@@ -3,7 +3,9 @@ import './style.css';
 const app = document.querySelector('#app');
 const raidUrl = 'https://forever.oxm.gg/g/wow-forever-4780/split-roster/cmxn66f7i00pt01pxvwomih7q';
 const isRaidPage = window.location.pathname === '/raid' || window.location.pathname === '/raid/';
-document.title = isRaidPage ? 'Raid Roster | MØN MAFIA' : 'MØN MAFIA';
+const isGamePage = window.location.pathname === '/spil' || window.location.pathname === '/spil/';
+const gameUrl = 'https://wowcosmos.com/wowguesser/';
+document.title = isRaidPage ? 'Raid Roster | MØN MAFIA' : isGamePage ? 'WoW Guesser | MØN MAFIA' : 'MØN MAFIA';
 
 app.innerHTML = `
   <div class="backdrop" aria-hidden="true">
@@ -16,7 +18,8 @@ app.innerHTML = `
   <header class="topbar">
     <a class="brand" href="/" aria-label="Møn Mafia home">MØN <strong>MAFIA</strong></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="nav-link ${isRaidPage ? '' : 'current'}" href="/">Home</a>
+      <a class="nav-link ${!isRaidPage && !isGamePage ? 'current' : ''}" href="/">Home</a>
+      <a class="nav-link ${isGamePage ? 'current' : ''}" href="/spil">Spil</a>
       <div class="nav-dropdown">
         <button class="nav-trigger" type="button" aria-expanded="false">Guild <span class="chevron">⌄</span></button>
         <div class="dropdown-panel"><a href="/signup">Join the guild</a></div>
@@ -33,7 +36,18 @@ app.innerHTML = `
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  ${isRaidPage ? `
+  ${isGamePage ? `
+    <main class="game-page">
+      <section class="game-heading">
+        <div><span class="eyebrow">MØN MAFIA · WORLD OF WARCRAFT</span><h1>WOW <span>GUESSER</span></h1><p>Test your knowledge of Azeroth.</p></div>
+        <a class="raid-external" href="${gameUrl}" target="_blank" rel="noopener noreferrer">Open game in new tab <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="game-frame-wrap" aria-label="WoW Guesser game">
+        <iframe class="game-frame" src="${gameUrl}" title="WoW Guesser" loading="eager" allow="fullscreen; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </section>
+      <p class="raid-footnote">Game hosted by WoW Cosmos. If it does not load here, open it in a new tab.</p>
+    </main>
+  ` : isRaidPage ? `
     <main class="raid-page">
       <section class="raid-heading">
         <div>
@@ -56,6 +70,7 @@ app.innerHTML = `
 
   <nav class="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
     <a href="/">Home</a>
+    <a href="/spil">Spil</a>
     <details><summary>Guild</summary><a href="/signup">Join the guild</a></details>
     <details><summary>Raids</summary><a href="/raid">Raid roster</a><a href="/raids/softreserve">Soft Reserve</a><a href="/raids/tactics">Boss tactics</a></details>
   </nav>
